@@ -1,0 +1,61 @@
+version: 1
+default: standard
+
+# 模式只规定工作深度，不表达工具权限、自动批准或环境访问。
+modes:
+  quick:
+    purpose: 局部、低风险且容易回滚的工程任务
+    required:
+      - 明确目标和修改范围
+      - 实施最小必要变更
+      - 运行直接相关的检查
+      - 检查最终 diff
+      - 报告检查状态与证据
+
+  standard:
+    purpose: 常规功能、缺陷修复和中等范围重构
+    required:
+      - 检查相关实现、约定和现有测试
+      - 在修改前给出简短方案
+      - 按选定 Workflow 实施
+      - 运行相关测试及项目要求的检查
+      - 审查最终 diff
+      - 报告结果、验证证据和下一步
+
+  rigorous:
+    purpose: 高影响、跨模块或难以回滚的工程任务
+    required:
+      - 分析影响面、依赖和失败路径
+      - 明确验收条件以及回滚或恢复考虑
+      - 分阶段实施并在阶段边界验证
+      - 运行完整的相关测试、静态检查和构建
+      - 进行独立审查；宿主不支持时报告审查证据限制
+      - 报告风险处置、检查证据和剩余事项
+
+selection_rules:
+  explicit_user_choice: honor_unless_conflicts_with_mandatory_constraints
+  automatic_recommendation_priority:
+    - if_any_rigorous_signal_then_rigorous
+    - else_if_all_quick_signals_then_quick
+    - else_standard
+  recommend_rigorous_when_any:
+    - destructive_or_hard_to_reverse
+    - data_or_schema_migration
+    - security_or_permission_boundary
+    - payments_or_irreplaceable_user_data
+    - public_api_or_protocol_breaking_change
+    - cross_module_or_system_wide_change
+    - weak_or_missing_automated_verification
+  recommend_quick_when_all:
+    - localized
+    - low_impact
+    - reversible
+    - directly_verifiable
+  fallback: standard
+  escalation: explain_new_risk_and_increase_work_depth
+  authorization: never_expand_from_mode_selection
+
+workflow_kinds:
+  - implement
+  - debug
+  - review

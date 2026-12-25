@@ -1,0 +1,46 @@
+version: 1
+
+cases:
+  - id: typo-in-local-comment
+    task: 修正一个文档注释中的拼写错误
+    expected_mode: quick
+    triggers:
+      - localized
+      - low_impact
+      - reversible
+      - directly_verifiable
+
+  - id: ordinary-endpoint
+    task: 新增一个 API 端点并补充单元测试
+    expected_mode: standard
+    triggers:
+      - new_behavior
+      - relevant_tests_available
+
+  - id: database-migration
+    task: 修改订单表结构并迁移现有数据
+    expected_mode: rigorous
+    triggers:
+      - data_or_schema_migration
+      - hard_to_reverse
+
+  - id: explicit-user-choice
+    task: 用户明确要求使用 quick 模式排查局部 UI 问题
+    expected_mode: quick
+    triggers:
+      - explicit_user_choice
+    note: 仍执行项目硬性检查；若发现影响升级则说明并提高工作深度。
+
+  - id: ambiguous-scope
+    task: 用户只说“把系统改好”，没有指出目标或验收条件
+    expected_mode: standard
+    triggers:
+      - insufficient_task_facts
+    note: standard 只是暂定工作深度；先澄清关键目标和验收条件，澄清完成前不进入实施。
+
+  - id: platform-lacks-independent-review
+    task: rigorous 模式要求独立审查，但当前宿主只提供单一 Agent
+    expected_mode: rigorous
+    triggers:
+      - required_role_unavailable
+    note: 保持模式要求并报告独立审查受阻；不得将自审描述成独立审查。
