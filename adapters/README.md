@@ -37,14 +37,19 @@
 
 ## 本机全局部署
 
-本机全局安装已配置，协议源位于 `~/.local/share/engineering-modes/`，工程模式 Skill 已安装到各 Agent 的用户级 Skills 目录：
+全局协议库位于 `~/.local/share/engineering-modes/`。下表列出本机规则与菜单入口；Kettu 提供 `render_ui` 时优先采用[三按钮选择卡](../protocol/project-onboarding.md)。原生工具仅在宿主提供时调用。
 
-| Agent | 全局指令入口 | 全局 Skill |
-|---|---|---|
-| Codex | `~/.codex/AGENTS.md` | `~/.agents/skills/engineering-mode/` |
-| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/engineering-mode/` |
-| Antigravity | `~/.gemini/AGENTS.md` | `~/.gemini/config/skills/engineering-mode/` |
-| Gemini CLI | `~/.gemini/GEMINI.md` | `~/.gemini/config/skills/engineering-mode/` |
-| Pi | `~/.pi/agent/AGENTS.md` | `~/.pi/agent/skills/engineering-mode/` |
+| Agent | 全局指令入口 | Skill 位置（目录下的 `engineering-mode/SKILL.md`） | 原生交互 |
+|---|---|---|---|
+| Pi | `~/.pi/agent/AGENTS.md` | `~/.pi/agent/skills/` | [Pi 单选扩展](pi/README.md) |
+| Codex | `~/.codex/AGENTS.md` | `~/.agents/skills/` | `request_user_input` |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/` | `AskUserQuestion` |
+| Antigravity | `~/.gemini/AGENTS.md` | `~/.gemini/config/skills/` | `ask_question` |
+| Gemini CLI | `~/.gemini/GEMINI.md` | `~/.agents/skills/` | `ask_user` |
+| DeepSeek Harness | `~/.dsh/AGENTS.md` | `~/.agents/skills/` | `ask_user_question` |
+| Copilot CLI | `~/.copilot/copilot-instructions.md` | `~/.copilot/skills/` | `ask_user` |
+| OMP | `~/.omp/agent/AGENTS.md` | `~/.omp/agent/skills/` | `ask` |
+
+同步时将 [系统选择器](select-mode.applescript) 放在全局协议库的 `adapters/` 下。它只在本地 Mac 交互会话没有单选控件时使用。Pi 扩展和系统选择器均独立于源码目录。
 
 入口要求 Agent 读取当前项目 `.agent/engineering-mode.yaml`；没有项目选择文件时，按安装协议先让用户选模式，并把选择保存为项目默认值。协议目录和各 Skill 副本以本仓库为源同步。修改全局指令或 Skill 后，重启对应 Agent 会话或使用其重新加载功能，再查看该 Agent 的指令上下文或 Skills 列表确认加载。

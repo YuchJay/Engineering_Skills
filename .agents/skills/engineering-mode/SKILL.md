@@ -5,12 +5,12 @@ description: Select and apply a transparent engineering execution mode for codin
 
 # Engineering Mode
 
-Use this skill to select a project default mode and follow the matching task workflow. Read the active project’s `AGENTS.md` and engineering-mode configuration first. Use the project’s `protocol/` files when present; otherwise use the installed reference library at `~/.local/share/engineering-modes/`. Read `protocol/project-onboarding.md` and `protocol/contract.md`, then read `protocol/modes.yaml` and only the workflow and role files needed for the current task.
+Read the active project’s instructions and engineering-mode configuration first. Resolve engineering references against the project root if it ships this protocol (`protocol/project-onboarding.md` and `protocol/modes.yaml`); otherwise use `~/.local/share/engineering-modes/`. Read `protocol/project-onboarding.md`, `protocol/contract.md`, `protocol/modes.yaml` and only the workflow and role files needed for the current task.
 
 ## Select a mode
 
 1. Check the project root for `.agent/engineering-mode.yaml`.
-2. If it is absent, follow `protocol/project-onboarding.md`: inspect read-only context if useful, recommend a mode with a brief reason, ask the user to choose, and wait before making engineering changes. Save the selected project default unless the user requests session-only use. If the request explicitly names the project's default mode, save that choice directly.
+2. If absent, honor an explicit project default or an existing session-only choice first. Otherwise follow `protocol/project-onboarding.md`: open ONE interactive single-choice picker, with a short reason for the recommendation. Use Kettu's blocking `render_ui` when available, Pi's `choose_engineering_mode` in Pi, or the host's native choice tool. Wait for a real selection before edits. On cancellation stop without writing or asking again. Save the chosen project default unless the user requests session-only use.
 3. If the project config exists, use its `default_mode`. A mode explicitly selected in the current request overrides the default for that task only.
 4. Change the saved project default only when the user explicitly asks to change it.
 5. If task signals require greater work depth, explain the reason and increase verification without changing the saved project default.
